@@ -715,3 +715,8 @@ blockquote,.side-card,.doc-card,.card.form{border-radius:20px}
   .review-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:2px 20px 8px;-webkit-overflow-scrolling:touch}
   .review-row .review{flex:0 0 82%;scroll-snap-align:center}
 }
+.review-text{white-space:pre-line}
+.review-row{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.review-row .review-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
+[hidden]{display:none!important}
+.review-row .review-text{-webkit-line-clamp:12}

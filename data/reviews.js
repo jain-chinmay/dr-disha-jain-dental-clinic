@@ -1,5 +1,11 @@
-// Real Google reviews, copied exactly as written (first name only). Do not invent or edit the wording.
-// featured: true puts it on the home page (first 3 featured are shown); every review appears on /reviews/.
-// Example shape (delete this comment when adding real ones):
-// { name: "Priya", rating: 5, date: "2026-10-12", text: "Exact review text.", featured: true },
-module.exports = [];
+// Real Google reviews, copied exactly as written (first name + last initial). Do not invent or edit the wording.
+// featured: true puts it on the home page (up to 4); every review appears on /reviews/. No dates: Google only shows relative ones.
+module.exports = [
+{ name: "Manju A.", rating: 5, text: "I recently visited this clinic for severe pain, Dr Disha handled my case very efficiently. She made me comfortable during the entire procedure of Rct. In just one sitting I am out of pain. The overall ambience and feel of the clinic is also top notch. I highly recommend this clinic to anyone needing dental care.", featured: true },
+{ name: "Alok S.", rating: 5, text: "Just got my dental treatment done with Dr. Disha and I'm really happy with the experience. She's very polite and professional, and only recommends treatment that's actually necessary. Highly recommend her for anyone looking for a trustworthy and professional dentist.", featured: true },
+{ name: "Harshi S.", rating: 5, text: "I recently visited for a teeth cleaning, and i must say, the experience was excellent!!\nThe dentist was thorough explained the whole procedure clearly, and ensure i was comfortable at every step.\nI'm very satisfied with the results and would highly recommend this clinic to anyone looking for professional and efficient dental care.\nThank you for making dental visits stress-free!🦷", featured: true },
+{ name: "Yogesh V.", rating: 5, text: "Good behaviour of Dr Disha Jain .She is very soft spoken and explain everything for any questions of dental .", featured: true },
+{ name: "Pradeep C.", rating: 5, text: "Consulted Dr.Jain for my 5yr Old. She did procedure of drilling and filling tooth. I appreciate her skills of handling kids for such procedure.\nI recommend her for kids teeth treatment." },
+{ name: "Sanjay S.", rating: 5, text: "Very Good Dental Doctor...By proffesion behaviour....polite with patient and listen carefully and then share her valueable  proffesional suggestions...Dental related patients must visit...." },
+{ name: "Suresh S.", rating: 5, text: "Disha is a good dentist....she is polite,reasonable and a perfectionist in her job.\nI recommend her for others too" },
+];

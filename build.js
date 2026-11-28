@@ -129,7 +129,7 @@ ${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" content="noi
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261107j">
+<link rel="stylesheet" href="${b}style.css?v=20261107l">
 ${ld}
 </head>
 <body>
@@ -140,8 +140,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261107j"></script>
-<script src="${b}main.js?v=20261107j" defer></script>
+<script src="${b}config.js?v=20261107l"></script>
+<script src="${b}main.js?v=20261107l" defer></script>
 </body>
 </html>
 `;
@@ -270,7 +270,7 @@ const niceDate = d => { const x = new Date(d + "T00:00:00Z"); return isNaN(x) ? 
 const reviewTile = r => `<figure class="review reveal">${starsHTML(r.rating || 5)}<p class="review-text">${esc(r.text)}</p><figcaption><b>${esc(r.name)}</b><span>${[niceDate(r.date), "Google review"].filter(Boolean).join(" · ")}</span></figcaption></figure>`;
 const reviewButtons = (extra = "") => `<div class="cta-row"><a class="btn" data-reviews href="#">Read all on Google</a><a class="btn btn-ghost" data-review-write href="#">Write a review</a>${extra}</div>`;
 const homeReviews = () => {
-  const feat = REVIEWS.filter(r => r.featured).concat(REVIEWS.filter(r => !r.featured)).slice(0, 3);
+  const feat = REVIEWS.filter(r => r.featured).concat(REVIEWS.filter(r => !r.featured)).slice(0, 4);
   return `<!--REVIEWS-->
 <section class="band reviews-band" id="reviews">
   <div class="wrap">
@@ -312,7 +312,7 @@ ${bookBand()}`);
 
 info("reviews/index.html", "Patient Reviews", "What patients say about Dr. Disha Jain Dental Clinic in Palam Vihar, Gurugram, from Google reviews.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Reviews", null]])}<p class="eyebrow">Patient words</p><h1>What patients say</h1><p class="lead">Reviews from our Google listing, shown in the patients' own words.</p>${reviewButtons()}</div></section>
-<section class="wrap section">${REVIEWS.length ? `<div class="review-grid">${REVIEWS.map(reviewTile).join("")}</div><p class="note">First names only. Read every review, including the newest, on our Google listing.</p>` : `<div class="prose narrow"><h2>Read the reviews on Google</h2><p>Open our Google listing to read what patients have written in their own words, including how they found the care, the explanations and the cost.</p><p>Visited us? A short review helps other families in Palam Vihar choose a dentist.</p></div>`}</section>
+<section class="wrap section">${REVIEWS.length ? `<div class="review-grid">${REVIEWS.map(reviewTile).join("")}</div><p class="note">First names and last initials only. Read every review, including the newest, on our Google listing.</p>` : `<div class="prose narrow"><h2>Read the reviews on Google</h2><p>Open our Google listing to read what patients have written in their own words, including how they found the care, the explanations and the cost.</p><p>Visited us? A short review helps other families in Palam Vihar choose a dentist.</p></div>`}</section>
 ${bookBand()}`);
 
 info("faq/index.html", "Dental FAQs", "Answers to common questions about dental visits, cost, timings, root canal and implants at Dr. Disha Jain Dental Clinic, Palam Vihar, Gurugram.", b => `
