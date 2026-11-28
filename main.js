@@ -41,6 +41,18 @@
     a.addEventListener("click", function () { track("map_click"); });
   });
 
+  // Google reviews: read-all and write-a-review links (never the map link)
+  d.querySelectorAll("[data-reviews]").forEach(function (a) {
+    if (!c.reviewsUrl) { a.hidden = true; return; }
+    a.href = c.reviewsUrl; a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function () { track("review_click"); });
+  });
+  d.querySelectorAll("[data-review-write]").forEach(function (a) {
+    if (!c.writeReviewUrl) { a.hidden = true; return; }
+    a.href = c.writeReviewUrl; a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function () { track("review_write_click"); });
+  });
+
   // Ad-group variant: /?t=rct swaps the hero copy and highlights the matching card
   var t = new URLSearchParams(location.search).get("t");
   var v = c.variants[t] || c.variants["default"];

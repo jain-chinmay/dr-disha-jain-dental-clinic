@@ -5,6 +5,9 @@ window.CLINIC = {
   whatsapp: "919650647352",
   // Opens Google Maps with directions to the clinic (map + route). Do not use a Business Profile share link here: it opens the listing instead of the map.
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Dr.+Disha+Jain+Dental+Clinic%2C+C-73+Palam+Vyapar+Kendra%2C+Palam+Vihar%2C+Gurugram",
+  // Google review links (Business Profile > Share review form for writeReviewUrl; the listing's reviews link for reviewsUrl). Never use the map link here.
+  reviewsUrl: "https://share.google/d9TBeavADrDtv2nHe",
+  writeReviewUrl: "",         // leave empty to hide the "Write a review" buttons until the link is added
   showBeforeAfter: true,      // set false (or replace assets/before.svg + after.svg with real, consented cases) before ads go live
   gaId: "",                   // Google Analytics 4 ID, e.g. "G-XXXXXXXXXX" (optional)
   adsId: "",                  // Google Ads ID, e.g. "AW-1234567890"; leave empty until the Ads account is ready

@@ -4,6 +4,7 @@
 const fs = require("fs"), path = require("path");
 const T = require("./data/treatments.js").concat(require("./data/treatments-extra.js"));
 const POSTS = require("./data/posts.js");
+const REVIEWS = require("./data/reviews.js");
 const SITE = "https://jain-chinmay.github.io/dr-disha-jain-dental-clinic/";
 const NAME = "Dr. Disha Jain Dental Clinic";
 const PHONE_TXT = "+91 96506 47352";
@@ -128,7 +129,7 @@ ${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" content="noi
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261107i">
+<link rel="stylesheet" href="${b}style.css?v=20261107j">
 ${ld}
 </head>
 <body>
@@ -139,8 +140,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261107i"></script>
-<script src="${b}main.js?v=20261107i" defer></script>
+<script src="${b}config.js?v=20261107j"></script>
+<script src="${b}main.js?v=20261107j" defer></script>
 </body>
 </html>
 `;
@@ -261,6 +262,27 @@ const GENERAL_FAQ = [
   ["Will you explain the cost before treatment?", "Yes. You will see the options and the cost before any treatment starts."],
   ["How often should I get my teeth cleaned?", "Most people benefit from a check-up and cleaning every six to twelve months. We will advise what suits you."]
 ];
+
+// ---------- reviews ----------
+const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const starsHTML = n => `<span class="stars" role="img" aria-label="${n} out of 5 stars">${starSvg.repeat(Math.max(0, Math.min(5, n)))}</span>`;
+const niceDate = d => { const x = new Date(d + "T00:00:00Z"); return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }); };
+const reviewTile = r => `<figure class="review reveal">${starsHTML(r.rating || 5)}<p class="review-text">${esc(r.text)}</p><figcaption><b>${esc(r.name)}</b><span>${[niceDate(r.date), "Google review"].filter(Boolean).join(" · ")}</span></figcaption></figure>`;
+const reviewButtons = (extra = "") => `<div class="cta-row"><a class="btn" data-reviews href="#">Read all on Google</a><a class="btn btn-ghost" data-review-write href="#">Write a review</a>${extra}</div>`;
+const homeReviews = () => {
+  const feat = REVIEWS.filter(r => r.featured).concat(REVIEWS.filter(r => !r.featured)).slice(0, 3);
+  return `<!--REVIEWS-->
+<section class="band reviews-band" id="reviews">
+  <div class="wrap">
+    <p class="eyebrow">Patient words</p>
+    <h2 class="reveal">What patients say.</h2>
+    ${feat.length ? `<div class="review-row">${feat.map(reviewTile).join("")}</div>` : `<p class="reveal">Our patients leave their own reviews on Google, where anyone can read them.</p>`}
+    ${reviewButtons(`<a class="btn btn-ghost" href="reviews/">${REVIEWS.length > 3 ? "All reviews" : "About our reviews"}</a>`)}
+  </div>
+</section>
+<!--/REVIEWS-->`;
+};
+
 const info = (file, title, desc, bodyFn, schema = [], eyebrow = "") => { urls.push(file.replace("index.html", "")); page({ file, depth: 1, title: `${title} | ${NAME}`, desc, body: bodyFn, schema }); };
 
 info("about/index.html", "Dr. Disha Jain, BDS | Dentist in Palam Vihar, Gurugram", "Meet Dr. Disha Jain, a BDS dentist with 13+ years of experience and training in Delhi government hospitals, practising in Palam Vihar, Gurugram.", b => `
@@ -288,9 +310,9 @@ info("clinic/index.html", "Our Clinic in Palam Vihar, Gurugram", "A calm, clean 
 <div class="reveal prose"><h2>Look out for</h2><p>Gate No. 2 of Palam Vyapar Kendra, C-73 on the first floor. The lit clinic signboard is at the entrance on the ground floor.</p></div></div></section>
 ${bookBand()}`);
 
-info("reviews/index.html", "Patient Reviews", "Read what patients say about Dr. Disha Jain Dental Clinic in Palam Vihar, Gurugram, on Google.", b => `
-<section class="page-hero"><div class="wrap">${crumbs(b, [["Reviews", null]])}<p class="eyebrow">Patient words</p><h1>What patients say</h1><p class="lead">Our patients' words are the best guide. All our reviews are on our Google listing, where anyone can read them.</p><div class="cta-row"><a class="btn" data-map href="#">Read our Google reviews</a><a class="btn btn-ghost" data-call href="tel:+919650647352">Call to book</a></div></div></section>
-<section class="wrap section"><div class="prose narrow"><h2>Read the reviews on Google</h2><p>We do not edit or select reviews here. Open our Google listing to read what patients have written in their own words, including how they found the care, the explanations and the cost.</p><p>Visited us? A short review helps other families in Palam Vihar choose a dentist, and we read every one.</p></div></section>
+info("reviews/index.html", "Patient Reviews", "What patients say about Dr. Disha Jain Dental Clinic in Palam Vihar, Gurugram, from Google reviews.", b => `
+<section class="page-hero"><div class="wrap">${crumbs(b, [["Reviews", null]])}<p class="eyebrow">Patient words</p><h1>What patients say</h1><p class="lead">Reviews from our Google listing, shown in the patients' own words.</p>${reviewButtons()}</div></section>
+<section class="wrap section">${REVIEWS.length ? `<div class="review-grid">${REVIEWS.map(reviewTile).join("")}</div><p class="note">First names only. Read every review, including the newest, on our Google listing.</p>` : `<div class="prose narrow"><h2>Read the reviews on Google</h2><p>Open our Google listing to read what patients have written in their own words, including how they found the care, the explanations and the cost.</p><p>Visited us? A short review helps other families in Palam Vihar choose a dentist.</p></div>`}</section>
 ${bookBand()}`);
 
 info("faq/index.html", "Dental FAQs", "Answers to common questions about dental visits, cost, timings, root canal and implants at Dr. Disha Jain Dental Clinic, Palam Vihar, Gurugram.", b => `
@@ -322,6 +344,7 @@ let idx = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const hRe = /<!--HEADER-->[\s\S]*?<!--\/HEADER-->|<div class="topbar">[\s\S]*?<\/header>/;
 const fRe = /<!--FOOTER-->[\s\S]*?<!--\/FOOTER-->|<footer class="foot">[\s\S]*?<\/footer>/;
 idx = idx.replace(hRe, () => header("")).replace(fRe, () => footer(""));
+idx = idx.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->|<section class="band reviews-band"[\s\S]*?<\/section>/, () => homeReviews());
 fs.writeFileSync(path.join(__dirname, "index.html"), idx);
 
 // ---------- sitemap + robots ----------
