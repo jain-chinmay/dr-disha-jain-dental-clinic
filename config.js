@@ -14,11 +14,11 @@ window.CLINIC = {
   writeReviewUrl: "",         // leave empty to hide the "Write a review" buttons until the link is added
   showBeforeAfter: true,      // set false (or replace assets/before.svg + after.svg with real, consented cases) before ads go live
   gaId: "",                   // Google Analytics 4 ID, e.g. "G-XXXXXXXXXX" (optional)
-  adsId: "",                  // Google Ads ID, e.g. "AW-1234567890"; leave empty until the Ads account is ready
+  adsId: "AW-833913493",                  // Google Ads ID, e.g. "AW-1234567890"; leave empty until the Ads account is ready
   adsConversions: {           // conversion labels from Google Ads > Goals > Conversions (the part after the slash in send_to)
-    call_click: "",           // taps on any Call button
-    whatsapp_click: "",       // taps on any WhatsApp button
-    lead_submit: ""           // appointment form sent
+    call_click: "i0giCIq7y9QdEJWF0o0D",           // taps on any Call button
+    whatsapp_click: "GNqBCI27y9QdEJWF0o0D",       // taps on any WhatsApp button
+    lead_submit: "GnJiCJC7y9QdEJWF0o0D"           // appointment form sent
   },
 
   // Flip to true to show "From ₹X" on the treatment cards once prices are agreed.

@@ -35,3 +35,4 @@ Source folder (do not modify): `E:\Misc\Personal\Moti Clinic`  (logos, clinic ph
 - Open: nothing on child photos: parents have agreed (confirmed 2026-12-25).
 - Calling leads (2026-12-25, owner's request): phone buttons first everywhere, full width with the number on phones. AI assistants get the same facts from `llms.txt` and the `BUSINESS` record in `build.js` (on every page); update both sources there if phone, hours, address or fee change.
 - AI-agent files, all written by `build.js`: `robots.txt`, `llms.txt`, `llms-full.txt`, `site/agents.md` (published at `/agents.md`).
+- Google Ads tracking live 2026-12-25 (`adsId` + three labels in `config.js`): Call tap, WhatsApp tap, Booking form. Counted only, not used for bidding. No GA4 ID yet.

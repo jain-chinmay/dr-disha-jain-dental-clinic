@@ -140,7 +140,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261225f">
+<link rel="stylesheet" href="${b}style.css?v=20261225g">
 ${ld}
 </head>
 <body>
@@ -151,8 +151,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261225f"></script>
-<script src="${b}main.js?v=20261225f" defer></script>
+<script src="${b}config.js?v=20261225g"></script>
+<script src="${b}main.js?v=20261225g" defer></script>
 </body>
 </html>
 `;
