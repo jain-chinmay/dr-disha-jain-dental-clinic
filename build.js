@@ -140,7 +140,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261225e">
+<link rel="stylesheet" href="${b}style.css?v=20261225f">
 ${ld}
 </head>
 <body>
@@ -151,8 +151,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261225e"></script>
-<script src="${b}main.js?v=20261225e" defer></script>
+<script src="${b}config.js?v=20261225f"></script>
+<script src="${b}main.js?v=20261225f" defer></script>
 </body>
 </html>
 `;
@@ -170,7 +170,7 @@ const ill = (b, slug) => `<img class="ill" src="${b}assets/teeth/${slug}.svg" wi
 const card = (b, t) => `<a class="card tcard reveal" href="${b}${urlOf(t)}">${ill(b, t.slug)}<div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.short)}</p></div></a>`;
 const HOURS_LINE = "Clinic hours: Mon to Sat 10 am to 2 pm, 5 pm to 8 pm. Sunday 10 am to 2 pm.";
 const heroCTA = `<div class="cta-row call-first"><a class="btn" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div><p class="call-note">${HOURS_LINE}</p>`;
-const chips = `<ul class="chips"><li>BDS dentist</li><li>13+ years</li><li>₹400 consultation</li><li>Open Sunday mornings</li></ul>`;
+const chips = `<ul class="chips"><li>BDS dentist</li><li>15+ years</li><li>₹400 consultation</li><li>Open Sunday mornings</li></ul>`;
 
 // ---------- hero photo, glance data, page sections ----------
 const PHOTOS = [["clinic-chair", "Treatment chair with overhead light and monitor"], ["clinic-treatment", "Dr. Disha Jain treating a young patient"], ["clinic-desk", "Consultation desk"], ["clinic-chair-2", "Dental chair and equipment"], ["clinic-cabinets", "Instrument and storage cabinets"], ["clinic-treatment-2", "Dr. Disha Jain at the chair during a check-up"]];
@@ -227,7 +227,7 @@ ${heroSplit(b, `${crumbs(b, crumbItems)}<p class="eyebrow">${GROUPLABEL[t.group]
     <ul class="ticks">${t.cost.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
     <p>Consultation is ₹400. If treatment is needed, we explain the options and the cost before we start, so there are no surprises.</p></details>
     <div class="doc-card" id="why"><img src="${b}assets/doctor-1.webp" srcset="${b}assets/doctor-1-480.webp 480w, ${b}assets/doctor-1.webp 800w" sizes="150px" width="800" height="1000" alt="Dr. Disha Jain" loading="lazy"><div><h2>Dr. Disha Jain, BDS</h2>
-      <p>13+ years of experience. Trained in Delhi government hospitals. Patients mention how patiently she explains things, so you understand your treatment before you agree to it.</p>
+      <p>15+ years of experience. Trained in Delhi government hospitals. Patients mention how patiently she explains things, so you understand your treatment before you agree to it.</p>
       <p><a href="${b}about/">Meet Dr. Jain →</a></p></div></div>
     <p class="call-strip"><span>Questions about ${esc(t.name.toLowerCase())}?</span><a class="btn" data-call href="tel:+919650647352">Call the clinic</a></p>
     <h2 id="faq">Frequently asked questions</h2>
@@ -299,13 +299,13 @@ const homeReviews = () => {
 
 const info = (file, title, desc, bodyFn, schema = [], eyebrow = "") => { urls.push(file.replace("index.html", "")); page({ file, depth: 1, title: `${title} | ${NAME}`, desc, body: bodyFn, schema }); };
 
-info("about/index.html", "Dr. Disha Jain, BDS | Dentist in Palam Vihar, Gurugram", "Meet Dr. Disha Jain, a BDS dentist with 13+ years of experience and training in Delhi government hospitals, practising in Palam Vihar, Gurugram.", b => `
+info("about/index.html", "Dr. Disha Jain, BDS | Dentist in Palam Vihar, Gurugram", "Meet Dr. Disha Jain, a BDS dentist with 15+ years of experience and training in Delhi government hospitals, practising in Palam Vihar, Gurugram.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Our doctor", null]])}<p class="eyebrow">Your dentist</p><h1>Dr. Disha Jain, BDS</h1><p class="lead">A calm, patient dentist who believes you should understand your treatment before you agree to it.</p>${heroCTA}</div></section>
 <div class="wrap section two doctor">
   <div class="photo-frame tall reveal"><img src="${b}assets/doctor-2.webp" srcset="${b}assets/doctor-2-480.webp 480w, ${b}assets/doctor-2.webp 800w" sizes="(max-width:820px) 100vw, 560px" width="800" height="1000" alt="Dr. Disha Jain" loading="lazy"></div>
   <div class="reveal prose">
     <h2>About Dr. Jain</h2>
-    <p>Dr. Jain has 13+ years of experience. She trained as a resident in Delhi government hospitals, where she treated a very wide range of dental problems, from emergency toothache to complex restorative work. She now runs her own clinic in Palam Vihar.</p>
+    <p>Dr. Jain has 15+ years of experience. She trained as a resident in Delhi government hospitals, where she treated a very wide range of dental problems, from emergency toothache to complex restorative work. She now runs her own clinic in Palam Vihar.</p>
     <p>Patients mention how patiently she explains things. She believes in showing you what is wrong, explaining the options and their cost, and treating only what you actually need.</p>
     <h2>What she treats</h2>
     <ul class="ticks">${GROUPS.map(([g, l]) => `<li><b>${l}:</b> ${byGroup(g).map(t => `<a href="${b}${urlOf(t)}">${esc(t.name)}</a>`).join(", ")}</li>`).join("")}</ul>

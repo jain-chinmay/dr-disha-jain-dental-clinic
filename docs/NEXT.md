@@ -13,7 +13,7 @@ Source folder (do not modify): `E:\Misc\Personal\Moti Clinic`  (logos, clinic ph
 ## Pending (do after real images are in)
 - P1 Design rework similar to dentalgurgaon.com/treatments-futela and aspendentals.com/dentures-in-gurgaon (audit, propose, approve in rounds, then build; do not copy their text or images).
 - P2 Treatment-specific landing pages / `?t=` variants (dentures, RCT, whitening, crowns, implants).
-- P3 Confirm facts with Dr. Jain (hours, 13+ years, Sundays; address C-73 and Rs 400 confirmed 2026-12-25); real approved reviews; decide on before/after.
+- P3 Clinic facts confirmed 2026-12-25 (address C-73, Rs 400, hours, Sundays, 15+ years); real approved reviews; decide on before/after.
 - P4 Google Ads tag (`gaId`), privacy page, Dental Council / Google Ads compliance check.
 
 ## Multi-page site (built 2026-11)

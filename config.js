@@ -30,7 +30,7 @@ window.CLINIC = {
 
   // Ad-group variants: ads link to /?t=rct etc. and the hero copy swaps to match the search.
   variants: {
-    default:   { eyebrow: "Palam Vihar, Gurugram", h1: "Gentle dentistry, explained before it begins.", sub: "Dr. Disha Jain has 13+ years of experience treating everything from toothache to smile makeovers, in a calm, unhurried clinic." },
+    default:   { eyebrow: "Palam Vihar, Gurugram", h1: "Gentle dentistry, explained before it begins.", sub: "Dr. Disha Jain has 15+ years of experience treating everything from toothache to smile makeovers, in a calm, unhurried clinic." },
     rct:       { eyebrow: "Root canal in Palam Vihar", h1: "Tooth pain? Get comfortable relief today.", sub: "Gentle root canal treatment with Dr. Disha Jain. We explain every step, so there are no surprises." },
     pain:      { eyebrow: "Toothache in Palam Vihar", h1: "Toothache can't wait. We can see you soon.", sub: "Call or WhatsApp us now. Dr. Disha Jain finds the cause, explains your options and treats you gently." },
     whitening: { eyebrow: "Teeth whitening in Palam Vihar", h1: "A brighter smile, done safely.", sub: "Professional whitening with a dentist who checks your teeth and gums first." },

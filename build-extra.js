@@ -23,10 +23,10 @@ ${bookBand()}`
   area("dentist-in-palam-vihar", "Palam Vihar, Gurugram", "A calm, friendly clinic in Palam Vyapar Kendra for toothache, check-ups and smile care, with Dr. Disha Jain, BDS.", AREA_FAQ,
     ["Dr. Jain's clinic is on the first floor of Palam Vyapar Kendra in Palam Vihar, so families nearby can get dental care without a long trip. She sees adults and children and treats everything from a sudden toothache to planned work like crowns, implants and braces.",
      "Every visit starts with an examination and a clear explanation in plain words. You see the options and cost first, and we treat only what you actually need."]);
-  area("dentist-in-gurugram", "Gurugram", "Dr. Disha Jain's clinic is in Palam Vihar, Gurugram, offering gentle, clearly explained dental care with 13+ years of experience.",
+  area("dentist-in-gurugram", "Gurugram", "Dr. Disha Jain's clinic is in Palam Vihar, Gurugram, offering gentle, clearly explained dental care with 15+ years of experience.",
     AREA_FAQ.concat([["Which part of Gurugram is the clinic in?", "We are in Palam Vihar, at Palam Vyapar Kendra, Gate No. 2, first floor. Use the directions button to open the location in Google Maps."]]),
     ["If you are looking for a dentist in Gurugram, Dr. Jain offers a full range of treatment in one clinic: fillings, root canal, crowns, bridges, dentures, implants, whitening, veneers, braces, aligners and gum care.",
-     "She trained as a resident in Delhi government hospitals and has 13+ years of experience. Patients tell us she explains things patiently, and you will always know the plan and the cost before treatment begins."]);
+     "She trained as a resident in Delhi government hospitals and has 15+ years of experience. Patients tell us she explains things patiently, and you will always know the plan and the cost before treatment begins."]);
 
   const fmtDate = d => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   urls.push("blog/");
