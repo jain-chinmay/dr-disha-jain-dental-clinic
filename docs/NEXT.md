@@ -33,3 +33,4 @@ Source folder (do not modify): `E:\Misc\Personal\Moti Clinic`  (logos, clinic ph
 - Hosting: live at https://dr-disha-jain-dental.vercel.app (project dr-disha-jain-dental). GitHub Pages only redirects there (top of `config.js`). GitHub is connected: every push to `main` deploys to production, other branches get a preview.
 - Redesign (look A: cream, wine panels, illustrations from `tools/make-teeth.js`): live since 2026-12-25.
 - Open: nothing on child photos: parents have agreed (confirmed 2026-12-25).
+- Calling leads (2026-12-25, owner's request): phone buttons first everywhere, full width with the number on phones. AI assistants get the same facts from `llms.txt` and the `BUSINESS` record in `build.js` (on every page); update both sources there if phone, hours, address or fee change.

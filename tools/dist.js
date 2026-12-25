@@ -6,7 +6,7 @@ const OLD = "https://dr-disha-jain-dental.vercel.app/";
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const SITE = host ? "https://" + host.replace(/^https?:\/\//, "").replace(/\/+$/, "") + "/" : OLD;
 const SKIP = new Set(["dist", "docs", "tools", "data", "node_modules"]);
-const FILES = /^(index\.html|404\.html|style\.css|main\.js|config\.js|robots\.txt|sitemap\.xml)$/;
+const FILES = /^(index\.html|404\.html|style\.css|main\.js|config\.js|robots\.txt|llms\.txt|sitemap\.xml)$/;
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const e of fs.readdirSync(root, { withFileTypes: true })) {

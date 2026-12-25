@@ -16,6 +16,8 @@ const CFG = (() => { const w = {}; new Function("window", "location", fs.readFil
 const WA = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(`Hi, I'd like to book an appointment at ${CFG.name}.`);
 const realLinks = h => h.replace(/data-wa href="[^"]*"/g, `data-wa href="${esc(WA)}"`).replace(/data-map href="[^"]*"/g, `data-map href="${esc(CFG.mapsUrl)}"`).replace(/data-reviews href="[^"]*"/g, `data-reviews href="${esc(CFG.reviewsUrl)}"`).replace(/data-review-write href="[^"]*"( hidden)?/g, `data-review-write href="${esc(CFG.writeReviewUrl || "#")}"${CFG.writeReviewUrl ? "" : " hidden"}`);
 const PHONE_TXT = "+91 96506 47352";
+// The business record search engines and AI assistants read. Booking is by phone, so the number leads.
+const BUSINESS = {"@context":"https://schema.org","@type":"Dentist","@id":SITE + "#clinic","name":"Dr. Disha Jain Dental Clinic","url":"https://dr-disha-jain-dental.vercel.app/","image":"https://dr-disha-jain-dental.vercel.app/assets/src/clinic-chair.jpg","telephone":"+919650647352","hasMap":"https://share.google/d9TBeavADrDtv2nHe","areaServed":"Gurugram","address":{"@type":"PostalAddress","streetAddress":"C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar","addressLocality":"Gurugram","addressRegion":"Haryana","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"17:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"14:00"}],"founder":{"@type":"Person","name":"Dr. Disha Jain","jobTitle":"Dentist (BDS)"},"description":"Dental clinic in Palam Vihar, Gurugram. To book an appointment, call +91 96506 47352 during clinic hours.","priceRange":"Consultation ₹400","currenciesAccepted":"INR","contactPoint":{"@type":"ContactPoint","telephone":"+919650647352","contactType":"reservations","areaServed":"IN"},"potentialAction":{"@type":"ReserveAction","name":"Call to book an appointment","target":{"@type":"EntryPoint","urlTemplate":"tel:+919650647352"},"result":{"@type":"Reservation","name":"Dental appointment"}}};
 const sufx = "-in-palam-vihar";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const urlOf = t => t.slug + sufx + "/";
@@ -61,7 +63,7 @@ function header(b) {
       <a href="${b}about/">Our doctor</a><a href="${b}reviews/">Reviews</a><a href="${b}contact/">Contact</a>
       <div class="nav-foot"><a class="btn" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a><p>Mon to Sat 10 am to 2 pm, 5 pm to 8 pm<br>Sunday 10 am to 2 pm</p></div>
     </nav>
-    <a class="btn btn-sm bar-book" href="#lead">Book appointment</a>
+    <a class="btn btn-sm bar-book" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a>
     <a class="btn btn-sm bar-call" data-call href="tel:+919650647352">Call</a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
   </div>
@@ -90,18 +92,18 @@ function footer(b) {
 }
 
 const sticky = `<div role="region" aria-label="Quick contact" class="sticky" id="sticky">
-  <a class="btn" data-call href="tel:+919650647352">Call</a>
-  <a class="btn btn-ghost" data-wa href="#">WhatsApp</a>
-  <a class="btn btn-ghost" data-map href="#">Map</a>
+  <a class="btn" data-call href="tel:+919650647352">Call to book</a>
+  <a class="btn btn-ghost" data-wa href="#"><span class="lb">WhatsApp</span></a>
+  <a class="btn btn-ghost" data-map href="#"><span class="lb">Map</span></a>
 </div>`;
 
 function bookBand(issue) {
   const opts = ["Tooth pain", "Root canal", "Cleaning / check-up", "Teeth whitening", "Crown / bridge / veneers", "Dental implant", "Filling / extraction", "Dentures", "Something else"];
   return `<section class="band book-band"><div class="wrap two">
-  <div class="reveal"><p class="eyebrow">Book a visit</p><h2>Ready when you are.</h2><p>Send your details on WhatsApp and we will reply with a time during clinic hours. In severe pain, please call us directly.</p>
-  <div class="cta-row"><a class="btn" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div></div>
+  <div class="reveal"><p class="eyebrow">Book a visit</p><h2>Call us to book.</h2><p>A phone call is the quickest way to get a time. Tell us what is bothering you and we will find you a slot.</p>
+  <div class="cta-row call-first"><a class="btn" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div></div>
   <form class="form reveal" id="lead" novalidate>
-    <h3>Request an appointment</h3>
+    <h3>Can't call right now?</h3><p class="note">Send your details and we will reply on WhatsApp during clinic hours.</p>
     <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
     <label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required>
     <label for="issue">What do you need?</label>
@@ -114,7 +116,7 @@ function bookBand(issue) {
 function page({ file, title, desc, body, schema = [], depth, ogImage = "assets/src/clinic-chair.jpg" }) {
   const b = "../".repeat(depth);
   const canon = SITE + (file === "index.html" ? "" : file.replace(/index\.html$/, ""));
-  const ld = schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join("\n");
+  const ld = [BUSINESS, ...schema].map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join("\n");
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -137,7 +139,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261225d">
+<link rel="stylesheet" href="${b}style.css?v=20261225e">
 ${ld}
 </head>
 <body>
@@ -148,8 +150,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261225d"></script>
-<script src="${b}main.js?v=20261225d" defer></script>
+<script src="${b}config.js?v=20261225e"></script>
+<script src="${b}main.js?v=20261225e" defer></script>
 </body>
 </html>
 `;
@@ -165,7 +167,8 @@ const faqLD = faqs => ({ "@context": "https://schema.org", "@type": "FAQPage", m
 const faqHTML = faqs => faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 const ill = (b, slug) => `<img class="ill" src="${b}assets/teeth/${slug}.svg" width="108" height="112" alt="" loading="lazy">`;
 const card = (b, t) => `<a class="card tcard reveal" href="${b}${urlOf(t)}">${ill(b, t.slug)}<div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.short)}</p></div></a>`;
-const heroCTA = `<div class="cta-row"><a class="btn" data-call href="tel:+919650647352">Call to book</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div>`;
+const HOURS_LINE = "Clinic hours: Mon to Sat 10 am to 2 pm, 5 pm to 8 pm. Sunday 10 am to 2 pm.";
+const heroCTA = `<div class="cta-row call-first"><a class="btn" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div><p class="call-note">${HOURS_LINE}</p>`;
 const chips = `<ul class="chips"><li>BDS dentist</li><li>13+ years</li><li>₹400 consultation</li><li>Open Sunday mornings</li></ul>`;
 
 // ---------- hero photo, glance data, page sections ----------
@@ -202,7 +205,7 @@ T.forEach(t => {
   page({
     file, depth: 1, ogImage: `assets/src/${PHOTOS[T.indexOf(t) % PHOTOS.length][0]}.jpg`,
     title: `${t.name} in Palam Vihar, Gurugram | ${NAME}`,
-    desc: `${t.name} in Palam Vihar, Gurugram with Dr. Disha Jain. ${t.short} Call or WhatsApp to book.`,
+    desc: `${t.name} in Palam Vihar, Gurugram with Dr. Disha Jain. ${t.short} Call ${PHONE_TXT} to book.`,
     schema: [crumbLD(crumbLDItems), faqLD(t.faqs), { "@context": "https://schema.org", "@type": "MedicalWebPage", name: `${t.name} in Palam Vihar, Gurugram`, about: { "@type": "MedicalProcedure", name: t.name, description: t.short } }],
     body: b => `
 ${heroSplit(b, `${crumbs(b, crumbItems)}<p class="eyebrow">${GROUPLABEL[t.group]}</p><h1>${esc(t.name)} in Palam Vihar, Gurugram</h1><p class="lead">${esc(t.summary)}</p>${heroCTA}`, t.slug)}
@@ -225,6 +228,7 @@ ${heroSplit(b, `${crumbs(b, crumbItems)}<p class="eyebrow">${GROUPLABEL[t.group]
     <div class="doc-card" id="why"><img src="${b}assets/doctor-1.webp" srcset="${b}assets/doctor-1-480.webp 480w, ${b}assets/doctor-1.webp 800w" sizes="150px" width="800" height="1000" alt="Dr. Disha Jain" loading="lazy"><div><h2>Dr. Disha Jain, BDS</h2>
       <p>13+ years of experience. Trained in Delhi government hospitals. Patients mention how patiently she explains things, so you understand your treatment before you agree to it.</p>
       <p><a href="${b}about/">Meet Dr. Jain →</a></p></div></div>
+    <p class="call-strip"><span>Questions about ${esc(t.name.toLowerCase())}?</span><a class="btn" data-call href="tel:+919650647352">Call the clinic</a></p>
     <h2 id="faq">Frequently asked questions</h2>
     <div class="faq-list">${faqHTML(t.faqs)}</div>
   </article>
@@ -332,7 +336,7 @@ ${bookBand()}`, [faqLD(GENERAL_FAQ)]);
 info("contact/index.html", "Contact and Book an Appointment", "Call, WhatsApp or visit Dr. Disha Jain Dental Clinic, C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar, Gurugram.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Contact", null]])}<p class="eyebrow">Contact</p><h1>Book an appointment</h1><p class="lead">Call, WhatsApp or send your details below. We reply during clinic hours.</p>${heroCTA}</div></section>
 <section class="wrap section two"><div class="reveal prose"><h2>Visit</h2><address>${NAME}<br>C-73, First Floor, Gate No. 2,<br>Palam Vyapar Kendra, Palam Vihar,<br>Gurugram, Haryana</address><p><b>Phone and WhatsApp:</b> <a data-call href="tel:+919650647352">${PHONE_TXT}</a></p><p><b>Mon to Sat</b> 10 am to 2 pm, 5 pm to 8 pm<br><b>Sunday</b> 10 am to 2 pm</p><div class="cta-row"><a class="btn" data-map href="#">Open in Google Maps</a></div></div><div class="reveal prose"><h2>In pain?</h2><p>Call us rather than messaging. We will try to fit you in the same day. Consultation is ₹400.</p></div></section>
-${bookBand()}`, [{"@context":"https://schema.org","@type":"Dentist","name":"Dr. Disha Jain Dental Clinic","url":"https://dr-disha-jain-dental.vercel.app/","image":"https://dr-disha-jain-dental.vercel.app/assets/src/clinic-chair.jpg","telephone":"+919650647352","hasMap":"https://share.google/d9TBeavADrDtv2nHe","areaServed":"Gurugram","address":{"@type":"PostalAddress","streetAddress":"C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar","addressLocality":"Gurugram","addressRegion":"Haryana","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"17:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"14:00"}],"founder":{"@type":"Person","name":"Dr. Disha Jain","jobTitle":"Dentist (BDS)"}}]);
+${bookBand()}`);
 
 info("privacy/index.html", "Privacy", "How this website handles your information.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Privacy", null]])}<h1>Privacy</h1></div></section>
@@ -352,9 +356,36 @@ require("./build-extra.js")({ T, POSTS, page, urls, crumbs, crumbLD, faqLD, faqH
 let idx = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const hRe = /<!--HEADER-->[\s\S]*?<!--\/HEADER-->|<div class="topbar">[\s\S]*?<\/header>/;
 const fRe = /<!--FOOTER-->[\s\S]*?<!--\/FOOTER-->|<footer class="foot">[\s\S]*?<\/footer>/;
+idx = idx.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(BUSINESS)}</script>`).replace(/(<div [^>]*id="sticky">)[\s\S]*?<\/div>/, () => sticky);
 idx = idx.replace(hRe, () => header("")).replace(fRe, () => footer(""));
 idx = idx.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->|<section class="band reviews-band"[\s\S]*?<\/section>/, () => homeReviews());
 fs.writeFileSync(path.join(__dirname, "index.html"), realLinks(idx));
+
+// ---------- llms.txt: plain facts for AI assistants ----------
+fs.writeFileSync(path.join(__dirname, "llms.txt"), `# ${NAME}
+
+> Dental clinic in Palam Vihar, Gurugram, Haryana, India. Dentist: Dr. Disha Jain, BDS.
+
+## How to book
+Call ${PHONE_TXT} (tel:+${CFG.phone}). Calling is the preferred and quickest way to book. There is no online booking system.
+If you cannot call, send a WhatsApp message to the same number: https://wa.me/${CFG.whatsapp}
+For severe pain, call. Do not message.
+
+## Key facts
+- Phone: ${PHONE_TXT}
+- Hours: Monday to Saturday 10:00 to 14:00 and 17:00 to 20:00. Sunday 10:00 to 14:00. (India time)
+- Address: C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar, Gurugram, Haryana
+- Directions: ${CFG.mapsUrl}
+- Consultation fee: ₹400. Treatment cost is given after an examination.
+
+## Treatments
+${T.map(t => `- [${t.name}](${SITE}${urlOf(t)}): ${t.short}`).join("\n")}
+
+## More
+- [Our doctor](${SITE}about/)
+- [Contact](${SITE}contact/)
+- [Common questions](${SITE}faq/)
+`);
 
 // ---------- sitemap + robots ----------
 const today = new Date().toISOString().slice(0, 10);

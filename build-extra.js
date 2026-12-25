@@ -4,7 +4,7 @@ module.exports = function ({ T, POSTS, page, urls, crumbs, crumbLD, faqLD, faqHT
     urls.push(slug + "/");
     page({
       file: slug + "/index.html", depth: 1, title: `Dentist in ${place} | ${NAME}`,
-      desc: `Looking for a dentist in ${place}? Dr. Disha Jain offers root canal, crowns, implants, whitening, braces and more at Palam Vyapar Kendra, Palam Vihar. Call or WhatsApp to book.`,
+      desc: `Looking for a dentist in ${place}? Dr. Disha Jain offers root canal, crowns, implants, whitening, braces and more at Palam Vyapar Kendra, Palam Vihar. Call +91 96506 47352 to book.`,
       schema: [crumbLD([["Dentist in " + place, slug + "/"]]), faqLD(faqs)],
       body: b => `
 <section class="page-hero page-hero-sm"><div class="wrap">${crumbs(b, [["Dentist in " + place, null]])}<p class="eyebrow">Local dentist</p><h1>Dentist in ${place}</h1><p class="lead">${lead}</p></div></section>
