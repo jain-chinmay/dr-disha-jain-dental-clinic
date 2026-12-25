@@ -7,6 +7,14 @@ const POSTS = require("./data/posts.js");
 const REVIEWS = require("./data/reviews.js");
 const SITE = "https://jain-chinmay.github.io/dr-disha-jain-dental-clinic/";
 const NAME = "Dr. Disha Jain Dental Clinic";
+// GitHub Pages cannot send security headers, so the policy ships in the page. Only Google's tag/Ads hosts are allowed besides this site.
+const SECURITY = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://*.google.co.in; frame-src https://*.googletagmanager.com https://td.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+`;
+// Real links in the HTML, so WhatsApp, map and review buttons work even if the scripts fail. Same source as the browser: config.js.
+const CFG = (() => { const w = {}; new Function("window", fs.readFileSync(path.join(__dirname, "config.js"), "utf8"))(w); return w.CLINIC; })();
+const WA = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(`Hi, I'd like to book an appointment at ${CFG.name}.`);
+const realLinks = h => h.replace(/data-wa href="[^"]*"/g, `data-wa href="${esc(WA)}"`).replace(/data-map href="[^"]*"/g, `data-map href="${esc(CFG.mapsUrl)}"`).replace(/data-reviews href="[^"]*"/g, `data-reviews href="${esc(CFG.reviewsUrl)}"`).replace(/data-review-write href="[^"]*"( hidden)?/g, `data-review-write href="${esc(CFG.writeReviewUrl || "#")}"${CFG.writeReviewUrl ? "" : " hidden"}`);
 const PHONE_TXT = "+91 96506 47352";
 const sufx = "-in-palam-vihar";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -81,7 +89,7 @@ function footer(b) {
 <!--/FOOTER-->`;
 }
 
-const sticky = `<div class="sticky" id="sticky">
+const sticky = `<div role="region" aria-label="Quick contact" class="sticky" id="sticky">
   <a class="btn" data-call href="tel:+919650647352">Call</a>
   <a class="btn btn-ghost" data-wa href="#">WhatsApp</a>
   <a class="btn btn-ghost" data-map href="#">Map</a>
@@ -99,7 +107,7 @@ function bookBand(issue) {
     <label for="issue">What do you need?</label>
     <select id="issue" name="issue">${opts.map(o => `<option${o === issue ? " selected" : ""}>${o}</option>`).join("")}</select>
     <button class="btn" type="submit">Send on WhatsApp</button>
-    <p class="note" id="formnote">Opens WhatsApp with your details filled in. For severe pain, please call.</p>
+    <p class="note" id="formnote" role="status">Opens WhatsApp with your details filled in. For severe pain, please call.</p>
   </form></div></section>`;
 }
 
@@ -111,7 +119,7 @@ function page({ file, title, desc, body, schema = [], depth, ogImage = "assets/s
 <html lang="en">
 <head>
 <meta charset="utf-8">
-${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" content="noindex">` : ""}
+${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" content="noindex">` : ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -129,7 +137,7 @@ ${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" content="noi
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261107l">
+<link rel="stylesheet" href="${b}style.css?v=20261225b">
 ${ld}
 </head>
 <body>
@@ -140,14 +148,14 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261107l"></script>
-<script src="${b}main.js?v=20261107l" defer></script>
+<script src="${b}config.js?v=20261225b"></script>
+<script src="${b}main.js?v=20261225b" defer></script>
 </body>
 </html>
 `;
   const out = path.join(__dirname, file);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html);
+  fs.writeFileSync(out, realLinks(html));
   return canon;
 }
 
@@ -276,7 +284,7 @@ const homeReviews = () => {
   <div class="wrap">
     <p class="eyebrow">Patient words</p>
     <h2 class="reveal">What patients say.</h2>
-    ${feat.length ? `<div class="review-row">${feat.map(reviewTile).join("")}</div>` : `<p class="reveal">Our patients leave their own reviews on Google, where anyone can read them.</p>`}
+    ${feat.length ? `<div class="review-row" tabindex="0" role="region" aria-label="Patient reviews">${feat.map(reviewTile).join("")}</div>` : `<p class="reveal">Our patients leave their own reviews on Google, where anyone can read them.</p>`}
     ${reviewButtons(`<a class="btn btn-ghost" href="reviews/">${REVIEWS.length > 3 ? "All reviews" : "About our reviews"}</a>`)}
   </div>
 </section>
@@ -304,7 +312,7 @@ ${bookBand()}`);
 info("clinic/index.html", "Our Clinic in Palam Vihar, Gurugram", "A calm, clean dental clinic in Palam Vyapar Kendra, Palam Vihar, Gurugram. See the treatment room, equipment and how to find us.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["The clinic", null]])}<p class="eyebrow">The clinic</p><h1>A calm place to get your teeth fixed</h1><p class="lead">A comfortable, well-equipped clinic on the first floor of Palam Vyapar Kendra, with a quiet treatment room and an unhurried approach.</p>${heroCTA}</div></section>
 <section class="wrap section"><div class="gallery">
-  ${[["clinic-chair", "Treatment chair with overhead light and monitor"], ["clinic-treatment", "Dr. Disha Jain treating a young patient"], ["clinic-desk", "Consultation desk"], ["clinic-chair-2", "Dental chair and equipment"], ["clinic-cabinets", "Instrument and storage cabinets"], ["clinic-treatment-2", "Dr. Disha Jain at the chair during a check-up"]].map(([f, a]) => `<img class="reveal" src="${b}assets/${f}.webp" srcset="${b}assets/${f}-480.webp 480w, ${b}assets/${f}.webp 900w" sizes="(max-width:820px) 100vw, 560px" width="900" height="600" alt="${a}" loading="lazy">`).join("")}
+  ${[["clinic-chair", "Treatment chair with overhead light and monitor"], ["clinic-treatment", "Dr. Disha Jain treating a young patient"], ["clinic-desk", "Consultation desk"], ["clinic-chair-2", "Dental chair and equipment"], ["clinic-cabinets", "Instrument and storage cabinets"], ["clinic-treatment-2", "Dr. Disha Jain at the chair during a check-up"]].map(([f, a]) => `<img class="reveal" src="${b}assets/${f}.webp" srcset="${b}assets/${f}-480.webp 480w, ${b}assets/${f}.webp 900w" sizes="(max-width:820px) 50vw, 400px" width="900" height="600" alt="${a}" loading="lazy">`).join("")}
 </div></section>
 <section class="band"><div class="wrap two"><div class="reveal prose"><h2>Find us</h2><address>${NAME}<br>C-73, First Floor, Gate No. 2,<br>Palam Vyapar Kendra, Palam Vihar,<br>Gurugram, Haryana</address><p><b>Mon to Sat</b> 10 am to 2 pm, 5 pm to 8 pm<br><b>Sunday</b> 10 am to 2 pm</p><div class="cta-row"><a class="btn" data-map href="#">Get directions</a><a class="btn btn-ghost" data-call href="tel:+919650647352">Call us</a></div></div>
 <div class="reveal prose"><h2>Look out for</h2><p>Gate No. 2 of Palam Vyapar Kendra, C-73 on the first floor. The lit clinic signboard is at the entrance on the ground floor.</p></div></div></section>
@@ -345,7 +353,7 @@ const hRe = /<!--HEADER-->[\s\S]*?<!--\/HEADER-->|<div class="topbar">[\s\S]*?<\
 const fRe = /<!--FOOTER-->[\s\S]*?<!--\/FOOTER-->|<footer class="foot">[\s\S]*?<\/footer>/;
 idx = idx.replace(hRe, () => header("")).replace(fRe, () => footer(""));
 idx = idx.replace(/<!--REVIEWS-->[\s\S]*?<!--\/REVIEWS-->|<section class="band reviews-band"[\s\S]*?<\/section>/, () => homeReviews());
-fs.writeFileSync(path.join(__dirname, "index.html"), idx);
+fs.writeFileSync(path.join(__dirname, "index.html"), realLinks(idx));
 
 // ---------- sitemap + robots ----------
 const today = new Date().toISOString().slice(0, 10);

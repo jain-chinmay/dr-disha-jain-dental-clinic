@@ -3,7 +3,10 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var small = window.matchMedia("(max-width: 820px)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!c) return; // config.js failed to load: leave the plain page and its built-in links working
   d.documentElement.classList.add("js");
+  // If anything below throws, drop the class so no section stays hidden waiting for its reveal
+  window.addEventListener("error", function (e) { if (e.message) d.documentElement.classList.remove("js"); });
 
   // Google tag: loads only when a GA4 id and/or Google Ads id is configured in config.js
   var tagIds = [c.gaId, c.adsId].filter(Boolean);
@@ -55,7 +58,7 @@
 
   // Ad-group variant: /?t=rct swaps the hero copy and highlights the matching card
   var t = new URLSearchParams(location.search).get("t");
-  var v = c.variants[t] || c.variants["default"];
+  var v = (Object.prototype.hasOwnProperty.call(c.variants, t) && c.variants[t]) || c.variants["default"];
   var h1 = d.getElementById("h-title");
   if (h1) {
   d.getElementById("h-eyebrow").textContent = v.eyebrow;
@@ -92,14 +95,20 @@
   }
 
   // Lead form -> WhatsApp
-  var form = d.getElementById("lead");
+  var form = d.getElementById("lead"), note = d.getElementById("formnote"), noteText = note && note.textContent;
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var n = form.name.value.trim(), p = form.phone.value.replace(/\D/g, "");
-    if (!n || p.length < 10) {
-      d.getElementById("formnote").textContent = "Please enter your name and a 10-digit mobile number.";
+    var nameEl = form.elements.name, phoneEl = form.elements.phone;
+    var n = nameEl.value.trim(), p = phoneEl.value.replace(/\D/g, "").replace(/^(?:0|91)(?=\d{10}$)/, "");
+    var okPhone = /^[6-9]\d{9}$/.test(p);
+    nameEl.setAttribute("aria-invalid", !n); phoneEl.setAttribute("aria-invalid", !okPhone);
+    note.classList.toggle("err", !n || !okPhone);
+    if (!n || !okPhone) {
+      note.textContent = !n ? "Please enter your name." : "Please enter a 10-digit mobile number.";
+      (n ? phoneEl : nameEl).focus();
       return;
     }
+    note.textContent = noteText;
     track("lead_submit");
     window.open(wa("Hi, I'm " + n + " (" + p + "). I need: " + form.issue.value + ". Please share an appointment slot."), "_blank", "noopener");
   });
@@ -151,8 +160,8 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    items.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+    }, { rootMargin: "0px 0px 15% 0px" });
+    items.forEach(function (el, i) { el.style.transitionDelay = (small ? 0 : (i % 4) * 50) + "ms"; io.observe(el); });
   } else { items.forEach(function (el) { el.classList.add("in"); }); }
 
   // Count-up numbers

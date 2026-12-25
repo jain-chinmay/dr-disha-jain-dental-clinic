@@ -720,3 +720,36 @@ blockquote,.side-card,.doc-card,.card.form{border-radius:20px}
 .review-row .review-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
 [hidden]{display:none!important}
 .review-row .review-text{-webkit-line-clamp:12}
+
+/* ===== Audit fixes ===== */
+/* sections never sit blank during a fast scroll: phones only slide, desktop fades quickly */
+.js .reveal{transform:translateY(16px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{transform:none}
+@media(max-width:820px){.js .reveal{opacity:1}}
+/* 16px stops iPhones zooming the page when a field is tapped */
+.form input,.form select{font-size:16px}
+.form input[aria-invalid=true]{border-color:#b3182b}
+.form .note{margin:10px 0 0}.form .note.err{color:#b3182b;font-weight:600}
+/* finger-sized targets: the whole question row opens, not just the text */
+details:not(.fold):not(.toc-m){padding:0}
+details:not(.fold):not(.toc-m)>summary{padding:12px 0;min-height:48px;align-items:center}
+details:not(.fold):not(.toc-m)[open]{padding-bottom:14px}
+details:not(.fold):not(.toc-m)>p{margin-top:0}
+.eyebrow{font-size:.78rem}
+.brand em{font-size:.9em}
+.hero-copy .chips{margin-top:18px}
+@media(max-width:900px){.btn,.top .btn-sm,.top.compact .btn-sm{min-height:44px}}
+@media(max-width:820px){
+  .sticky .btn{padding:10px 6px;gap:6px;min-width:0;white-space:nowrap}
+  body{background:#f5f5f5}main{background:#fff}
+  .gallery img:last-child:nth-child(even){grid-column:span 2}
+}
+@media(max-width:350px){.sticky{padding-inline:10px;gap:6px}.sticky .btn{font-size:.84rem}.sticky .btn::before{width:15px;height:15px}}
+/* 8 treatment tiles: two full rows of four */
+@media(min-width:821px){#treatments .cards{grid-template-columns:repeat(4,1fr)}}
+/* phone held sideways */
+@media(max-height:480px) and (min-width:600px){h1{font-size:1.9rem}.hero{padding:24px 0}.hero .art{width:min(100%,260px);margin-inline:auto}}
+/* buttons inside text blocks: link colour must not override the button label */
+.prose a.btn{color:#fff;text-decoration:none}.prose a.btn-ghost{color:var(--ink)}.prose a.btn-ghost:hover{color:#fff}
+@media(max-width:820px){.sticky{grid-template-columns:1fr 1.3fr 1fr}}
+@media(max-width:350px){.hero-copy .cta-row .btn{padding-inline:6px;gap:6px}}

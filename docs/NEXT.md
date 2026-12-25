@@ -26,3 +26,8 @@ Source folder (do not modify): `E:\Misc\Personal\Moti Clinic`  (logos, clinic ph
 - Minimal pass done: no top strip, 4 header links + compact Treatments dropdown, single-column treatment pages with one-line summary and folds, homepage decorative strips removed, plain hub/area banners, full-screen mobile menu sheet.
 - Level 3 done: calm grey and white surfaces, flat bordered cards without icons, red only on buttons and small accents, light three-column footer, consistent spacing and type scale.
 - Theme is white and red with a liquid-glass header that collapses to a floating pill on scroll (`.top.compact` in `style.css`, toggled in `main.js`).
+
+## Audit (2026-12-25)
+- Fixed: blank sections on fast scroll, page breaking when `config.js` fails or on odd `?t=` values, form phone validation, iPhone field zoom, clipped WhatsApp label, unreadable "Get directions" button, tap sizes, security policy tag, public docs (`_config.yml` stops Pages serving `docs/`, `data/`, `tools/` and build files).
+- New Google/third-party script hosts must be added to `SECURITY` in `build.js` and the same tag in `index.html`.
+- Open: hosting move (Vercel free plan is non-commercial), redesign, parental consent for the two child photos.
