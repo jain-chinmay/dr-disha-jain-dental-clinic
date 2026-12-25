@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Dr. Disha Jain Dental Clinic">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d62"/><stop offset="1" stop-color="#b3182b"/></linearGradient></defs>
-  <rect width="100" height="100" rx="24" fill="url(#g)"/>
-  <g transform="translate(14 20) scale(1.5)">
-    <path fill="#fff" d="M14 8c-5 0-8 4-8 9 0 6 3 8 3 15 0 5 2 8 4 8s3-5 4-9c1-3 2-3 3-3s2 0 3 3c1 4 2 9 4 9s4-3 4-8c0-7 3-9 3-15 0-5-3-9-8-9-3 0-5 2-7 2s-4-2-8-2z"/>
-  </g>
-  <path fill="#ffe1e4" d="M78 8l3.2 11.3L92.5 22.5 81.2 25.7 78 37l-3.2-11.3L63.5 22.5l11.3-3.2z" transform="translate(-4 -2) scale(.9)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="182 100 680 680">
+<path d="M530,196 C539,195 544,195 550,195 C645,195 723,273 723,368 C723,423 697,472 657,504" fill="none" stroke="#376796" stroke-width="27" stroke-linecap="round"/>
+<path d="M506,174 L543,242" fill="none" stroke="#FF3131" stroke-width="29" stroke-linecap="round"/>
+<path d="M558,436 H608 V520 H558 Z M532,540 H608 V692 H532 Z" fill="#004AAD"/>
+<path d="M375,719 Q390,687 418,687 H612 Q640,687 655,719 Z" fill="#3D6B99"/>
+<path d="M375,719 Q378,713 381,709 H649 Q652,713 655,719 Z" fill="#2B5B8C"/>
+<rect x="467" y="416" width="173" height="24" rx="12" fill="#FF3131"/>
+<path d="M300,418 Q296,426 303,432 L443,544 Q452,552 468,553 L640,565 Q650,566 658,573 L766,660 Q777,668 786,658 L796,640 L668,540 Q658,532 645,531 L478,521 Q467,520 460,513 L313,411 Z" fill="#3A6896"/>
+<path d="M303,414 Q320,391 350,392 Q367,393 382,406 L468,478 Q476,486 487,487 L648,498 Q667,500 680,511 L793,598 Q810,612 802,628 L791,647 Q788,651 783,647 L668,556 Q657,545 643,544 L480,532 Q466,531 456,523 Z" fill="#FF3131"/>
+<path d="M262,290 Q286,280 305,298 Q326,319 326,341 Q325,365 306,379 Z" fill="#FF3131"/>
+<path d="M255,302 L294,375" fill="none" stroke="#3A6896" stroke-width="29" stroke-linecap="round"/>
 </svg>

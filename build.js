@@ -57,7 +57,7 @@ function header(b) {
   return `<!--HEADER-->
 <header class="top" id="top">
   <div class="wrap bar">
-    <a class="brand" href="${b || "./"}"><img src="${b}assets/logo.svg" width="40" height="40" alt=""><span>Dr. Disha Jain <em>Dental Clinic</em></span></a>
+    <a class="brand" href="${b || "./"}"><img src="${b}assets/logo.svg?v=2" width="52" height="52" alt=""><span>Dr. Disha Jain <em>Dental Clinic</em></span></a>
     <nav class="nav" id="nav" aria-label="Primary">
       <div class="has-mega"><a href="${b}treatments/">Treatments</a><div class="mega"><div class="mega-in"><div class="mega-list">${mega}</div><a class="mega-all" href="${b}treatments/">View all treatments →</a></div></div></div>
       <a href="${b}about/">Our doctor</a><a href="${b}reviews/">Reviews</a><a href="${b}contact/">Contact</a>
@@ -76,7 +76,7 @@ function footer(b) {
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="brand" href="${b || "./"}"><img src="${b}assets/logo.svg" width="40" height="40" alt=""><span>Dr. Disha Jain <em>Dental Clinic</em></span></a>
+      <a class="brand" href="${b || "./"}"><img src="${b}assets/logo.svg?v=2" width="52" height="52" alt=""><span>Dr. Disha Jain <em>Dental Clinic</em></span></a>
       <address>C-73, First Floor, Gate No. 2, Palam Vyapar Kendra,<br>Palam Vihar, Gurugram, Haryana</address>
       <p><a data-call href="tel:+919650647352">${PHONE_TXT}</a> · <a data-map href="#">Directions</a></p>
       <p class="foot-hours">Mon to Sat 10-2, 5-8 · Sun 10-2</p>
@@ -127,9 +127,9 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta name="theme-color" content="#fff6f1">
 <link rel="preload" href="${b}assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${b}assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="${b}assets/logo.svg" type="image/svg+xml">
-<link rel="icon" href="${b}assets/favicon.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="${b}assets/apple-touch-icon.png">
+<link rel="icon" href="${b}assets/logo.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="${b}assets/favicon.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="${b}assets/apple-touch-icon.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:url" content="${canon}">
