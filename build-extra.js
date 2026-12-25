@@ -1,5 +1,5 @@
 // Area pages and blog. Called from build.js with the shared helpers.
-module.exports = function ({ T, POSTS, page, urls, crumbs, crumbLD, faqLD, faqHTML, card, heroCTA, chips, bookBand, NAME, esc, urlOf, heroSplit }) {
+module.exports = function ({ T, POSTS, page, urls, crumbs, crumbLD, faqLD, faqHTML, card, heroCTA, chips, bookBand, NAME, esc, urlOf, ill }) {
   function area(slug, place, lead, faqs, extra) {
     urls.push(slug + "/");
     page({
@@ -35,7 +35,7 @@ ${bookBand()}`
     schema: [crumbLD([["Blog", "blog/"]])],
     body: b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Blog", null]])}<p class="eyebrow">Blog</p><h1>Dental advice in plain words</h1><p class="lead">Short, practical guides from the clinic on common dental questions.</p></div></section>
-<section class="wrap section"><div class="cards">${POSTS.map(p => `<a class="card tcard reveal" href="${b}blog/${p.slug}/"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><span class="more">Read article →</span></a>`).join("")}</div></section>
+<section class="wrap section"><div class="cards">${POSTS.map(p => `<a class="card tcard reveal" href="${b}blog/${p.slug}/">${ill(b, p.related)}<div class="tx"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div></a>`).join("")}</div></section>
 ${bookBand()}`
   });
   POSTS.forEach(p => {

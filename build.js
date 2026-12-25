@@ -100,7 +100,7 @@ function bookBand(issue) {
   return `<section class="band book-band"><div class="wrap two">
   <div class="reveal"><p class="eyebrow">Book a visit</p><h2>Ready when you are.</h2><p>Send your details on WhatsApp and we will reply with a time during clinic hours. In severe pain, please call us directly.</p>
   <div class="cta-row"><a class="btn" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div></div>
-  <form class="form card reveal" id="lead" novalidate>
+  <form class="form reveal" id="lead" novalidate>
     <h3>Request an appointment</h3>
     <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
     <label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required>
@@ -124,7 +124,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canon}">
-<meta name="theme-color" content="#b3182b">
+<meta name="theme-color" content="#fff6f1">
 <link rel="preload" href="${b}assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${b}assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${b}assets/logo.svg" type="image/svg+xml">
@@ -137,7 +137,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261225c">
+<link rel="stylesheet" href="${b}style.css?v=20261225d">
 ${ld}
 </head>
 <body>
@@ -148,8 +148,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261225c"></script>
-<script src="${b}main.js?v=20261225c" defer></script>
+<script src="${b}config.js?v=20261225d"></script>
+<script src="${b}main.js?v=20261225d" defer></script>
 </body>
 </html>
 `;
@@ -163,15 +163,16 @@ const crumbs = (b, items) => `<nav class="crumbs" aria-label="Breadcrumb"><a hre
 const crumbLD = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", ""]].concat(items).map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: SITE + (it[1] || "") })) });
 const faqLD = faqs => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
 const faqHTML = faqs => faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-const card = (b, t) => `<a class="card tcard reveal" href="${b}${urlOf(t)}"><h3>${esc(t.name)}</h3><p>${esc(t.short)}</p><span class="more">Read more →</span></a>`;
+const ill = (b, slug) => `<img class="ill" src="${b}assets/teeth/${slug}.svg" width="108" height="112" alt="" loading="lazy">`;
+const card = (b, t) => `<a class="card tcard reveal" href="${b}${urlOf(t)}">${ill(b, t.slug)}<div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.short)}</p></div></a>`;
 const heroCTA = `<div class="cta-row"><a class="btn" data-call href="tel:+919650647352">Call to book</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div>`;
 const chips = `<ul class="chips"><li>BDS dentist</li><li>13+ years</li><li>₹400 consultation</li><li>Open Sunday mornings</li></ul>`;
 
 // ---------- hero photo, glance data, page sections ----------
 const PHOTOS = [["clinic-chair", "Treatment chair with overhead light and monitor"], ["clinic-treatment", "Dr. Disha Jain treating a young patient"], ["clinic-desk", "Consultation desk"], ["clinic-chair-2", "Dental chair and equipment"], ["clinic-cabinets", "Instrument and storage cabinets"], ["clinic-treatment-2", "Dr. Disha Jain at the chair during a check-up"]];
-const heroPhoto = (b, i) => { const [f, a] = PHOTOS[i % PHOTOS.length]; return `<div class="hero-photo"><img src="${b}assets/${f}.webp" srcset="${b}assets/${f}-480.webp 480w, ${b}assets/${f}.webp 900w" sizes="(max-width:820px) 100vw, 560px" width="900" height="600" alt="${a}" fetchpriority="high"></div>`; };
+const heroIll = (b, slug) => `<div class="hero-ill" aria-hidden="true"><img src="${b}assets/teeth/${slug}.svg" width="108" height="112" alt=""></div>`;
 const plainHero = (text) => `<section class="page-hero page-hero-sm"><div class="wrap">${text}</div></section>`;
-const heroSplit = (b, text, i) => `<section class="page-hero"><div class="wrap hero-split"><div class="hero-text">${text}</div>${heroPhoto(b, i)}</div></section>`;
+const heroSplit = (b, text, i) => `<section class="page-hero"><div class="wrap hero-split"><div class="hero-text">${text}</div>${heroIll(b, i)}</div></section>`;
 const GLANCE = {
   "root-canal-treatment": ["1 to 3 visits", "Local anaesthesia", "Keeps your own tooth"], "dental-fillings": ["Usually 1 visit", "Numbing if needed", "Stops decay spreading"],
   "dental-crowns": ["Usually 2 visits", "Numbed for preparation", "Protects a weak tooth"], "dental-bridges": ["2 to 3 visits", "Numbed for preparation", "Fixed, no surgery"],
@@ -204,8 +205,8 @@ T.forEach(t => {
     desc: `${t.name} in Palam Vihar, Gurugram with Dr. Disha Jain. ${t.short} Call or WhatsApp to book.`,
     schema: [crumbLD(crumbLDItems), faqLD(t.faqs), { "@context": "https://schema.org", "@type": "MedicalWebPage", name: `${t.name} in Palam Vihar, Gurugram`, about: { "@type": "MedicalProcedure", name: t.name, description: t.short } }],
     body: b => `
-${heroSplit(b, `${crumbs(b, crumbItems)}<p class="eyebrow">${GROUPLABEL[t.group]}</p><h1>${esc(t.name)} in Palam Vihar, Gurugram</h1><p class="lead">${esc(t.summary)}</p>${heroCTA}`, T.indexOf(t))}
-<div class="wrap article"><p class="glance-line">${GLANCE[t.slug][0]} · ${GLANCE[t.slug][1]} · ${GLANCE[t.slug][2]} · Consultation ₹400</p>
+${heroSplit(b, `${crumbs(b, crumbItems)}<p class="eyebrow">${GROUPLABEL[t.group]}</p><h1>${esc(t.name)} in Palam Vihar, Gurugram</h1><p class="lead">${esc(t.summary)}</p>${heroCTA}`, t.slug)}
+<div class="wrap article"><p class="glance-line">${GLANCE[t.slug].concat("Consultation ₹400").map(g => `<span>${g}</span>`).join(" ")}</p>
   <article class="prose">
     <h2 id="what">What is ${esc(t.name.toLowerCase())}?</h2>
     ${t.what.map(p => `<p>${esc(p)}</p>`).join("")}
@@ -345,7 +346,7 @@ page({ file: "404.html", depth: 0, title: `Page not found | ${NAME}`, desc: "Thi
   body: b => `<section class="page-hero"><div class="wrap center"><p class="eyebrow">404</p><h1>We couldn't find that page</h1><p class="lead">The link may be old or mistyped. Try one of these instead.</p><div class="cta-row center-row"><a class="btn" href="${b}">Go to the home page</a><a class="btn btn-ghost" href="${b}treatments/">See all treatments</a></div></div></section>
 <section class="wrap section hub-group"><div class="cards">${T.slice(0, 6).map(t => card(b, t)).join("")}</div></section>` });
 
-require("./build-extra.js")({ T, POSTS, page, urls, crumbs, crumbLD, faqLD, faqHTML, card, heroCTA, chips, bookBand, NAME, esc, urlOf, heroSplit });
+require("./build-extra.js")({ T, POSTS, page, urls, crumbs, crumbLD, faqLD, faqHTML, card, heroCTA, chips, bookBand, NAME, esc, urlOf, ill });
 
 // ---------- refresh index.html header/footer ----------
 let idx = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
