@@ -6,7 +6,7 @@ Static, animated single-page site for Google Ads. No build step. Edit `config.js
 1. Confirm phone/WhatsApp number in `config.js` (Practo lists two different numbers).
 2. Clinic facts are confirmed (see below).
 3. Replace placeholder testimonials with real, approved ones; add real clinic photos.
-4. Add Google Ads tag (`gtag.js`) in `<head>`; `call_click` and `lead_submit` events are already fired when `gtag` exists.
+4. Add Google Ads tag (`gtag.js`) in `<head>`; `call_click` and `whatsapp_click` events are already fired when `gtag` exists.
 5. Add a privacy/disclaimer page (Google Ads health policy).
 
 ## Hosting

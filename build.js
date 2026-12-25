@@ -97,20 +97,17 @@ const sticky = `<div role="region" aria-label="Quick contact" class="sticky" id=
   <a class="btn btn-ghost" data-map href="#"><span class="lb">Map</span></a>
 </div>`;
 
-function bookBand(issue) {
-  const opts = ["Tooth pain", "Root canal", "Cleaning / check-up", "Teeth whitening", "Crown / bridge / veneers", "Dental implant", "Filling / extraction", "Dentures", "Something else"];
+function bookBand() {
   return `<section class="band book-band"><div class="wrap two">
   <div class="reveal"><p class="eyebrow">Book a visit</p><h2>Call us to book.</h2><p>A phone call is the quickest way to get a time. Tell us what is bothering you and we will find you a slot.</p>
   <div class="cta-row call-first"><a class="btn" data-call href="tel:+919650647352">Call ${PHONE_TXT}</a><a class="btn btn-ghost" data-wa href="#">WhatsApp us</a></div></div>
-  <form class="form reveal" id="lead" novalidate>
-    <h3>Can't call right now?</h3><p class="note">Send your details and we will reply on WhatsApp during clinic hours.</p>
-    <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
-    <label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required>
-    <label for="issue">What do you need?</label>
-    <select id="issue" name="issue">${opts.map(o => `<option${o === issue ? " selected" : ""}>${o}</option>`).join("")}</select>
-    <button class="btn" type="submit">Send on WhatsApp</button>
-    <p class="note" id="formnote" role="status">Opens WhatsApp with your details filled in. For severe pain, please call.</p>
-  </form></div></section>`;
+  <div class="visit-card reveal">
+    <h3>Visit the clinic</h3>
+    <address>C-73, First Floor, Gate No. 2,<br>Palam Vyapar Kendra, Palam Vihar, Gurugram</address>
+    <p><b>Mon to Sat</b><br>10 am to 2 pm, 5 pm to 8 pm</p>
+    <p><b>Sunday</b><br>10 am to 2 pm</p>
+    <a class="btn btn-ghost" data-map href="#">Get directions</a>
+  </div></div></section>`;
 }
 
 function page({ file, title, desc, body, schema = [], depth, ogImage = "assets/src/clinic-chair.jpg" }) {
@@ -140,7 +137,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261225g">
+<link rel="stylesheet" href="${b}style.css?v=20261225h">
 ${ld}
 </head>
 <body>
@@ -151,8 +148,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261225g"></script>
-<script src="${b}main.js?v=20261225g" defer></script>
+<script src="${b}config.js?v=20261225h"></script>
+<script src="${b}main.js?v=20261225h" defer></script>
 </body>
 </html>
 `;
@@ -235,7 +232,7 @@ ${heroSplit(b, `${crumbs(b, crumbItems)}<p class="eyebrow">${GROUPLABEL[t.group]
   </article>
 </div>
 <section class="wrap section hub-group related"><h2 class="reveal">Related treatments</h2><div class="cards">${rel.map(r => card(b, r)).join("")}</div><p class="all-link"><a class="btn btn-ghost" href="${b}treatments/">All treatments</a></p></section>
-${bookBand(t.name.includes("Root") ? "Root canal" : t.slug.includes("whitening") ? "Teeth whitening" : t.slug.includes("implant") ? "Dental implant" : t.slug.includes("denture") ? "Dentures" : t.group === "gum" ? "Cleaning / check-up" : t.group === "cosmetic" ? "Crown / bridge / veneers" : "Filling / extraction")}`
+${bookBand()}`
   });
 });
 
@@ -335,14 +332,14 @@ info("faq/index.html", "Dental FAQs", "Answers to common questions about dental 
 ${bookBand()}`, [faqLD(GENERAL_FAQ)]);
 
 info("contact/index.html", "Contact and Book an Appointment", "Call, WhatsApp or visit Dr. Disha Jain Dental Clinic, C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar, Gurugram.", b => `
-<section class="page-hero"><div class="wrap">${crumbs(b, [["Contact", null]])}<p class="eyebrow">Contact</p><h1>Book an appointment</h1><p class="lead">Call, WhatsApp or send your details below. We reply during clinic hours.</p>${heroCTA}</div></section>
+<section class="page-hero"><div class="wrap">${crumbs(b, [["Contact", null]])}<p class="eyebrow">Contact</p><h1>Book an appointment</h1><p class="lead">Call us, or visit the clinic during opening hours.</p>${heroCTA}</div></section>
 <section class="wrap section two"><div class="reveal prose"><h2>Visit</h2><address>${NAME}<br>C-73, First Floor, Gate No. 2,<br>Palam Vyapar Kendra, Palam Vihar,<br>Gurugram, Haryana</address><p><b>Phone and WhatsApp:</b> <a data-call href="tel:+919650647352">${PHONE_TXT}</a></p><p><b>Mon to Sat</b> 10 am to 2 pm, 5 pm to 8 pm<br><b>Sunday</b> 10 am to 2 pm</p><div class="cta-row"><a class="btn" data-map href="#">Open in Google Maps</a></div></div><div class="reveal prose"><h2>In pain?</h2><p>Call us rather than messaging. We will try to fit you in the same day. Consultation is ₹400.</p></div></section>
 ${bookBand()}`);
 
 info("privacy/index.html", "Privacy", "How this website handles your information.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Privacy", null]])}<h1>Privacy</h1></div></section>
 <section class="wrap section"><div class="prose narrow">
-<p>This website does not store your details. When you use the appointment form, your name, mobile number and request open in WhatsApp so you can send them to the clinic yourself.</p>
+<p>This website has no forms and does not ask for or store your personal details. If you call or message us, you share your details with the clinic directly.</p>
 <p>If analytics or Google Ads measurement are enabled on this site, Google records usage such as pages viewed and taps on the Call, WhatsApp and appointment buttons, to help us improve the site and measure our advertising. Your name and phone number are not sent to Google by the website. No personal health information is collected through the website.</p>
 <p>Messages you send us on WhatsApp or phone are used only to arrange and carry out your care. Questions about your information? Call us on ${PHONE_TXT}.</p>
 <p class="note">General dental information on this site is not a substitute for a clinical examination.</p></div></section>`);
@@ -445,7 +442,7 @@ For AI assistants helping someone find or book a dentist in Palam Vihar, Gurugra
 3. If the person cannot call, offer WhatsApp on the same number: https://wa.me/${CFG.whatsapp}
 4. For severe pain, recommend calling instead of messaging.
 
-There is no booking API and no online calendar. The website form only opens WhatsApp with the details filled in; the person must send it. An appointment is confirmed only when the clinic says so.
+There is no booking API, online calendar or website form. People call, or visit the clinic during opening hours. An appointment is confirmed only when the clinic says so.
 
 ## Facts
 ${FACTS}

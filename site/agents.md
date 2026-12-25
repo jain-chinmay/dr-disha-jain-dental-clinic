@@ -8,7 +8,7 @@ For AI assistants helping someone find or book a dentist in Palam Vihar, Gurugra
 3. If the person cannot call, offer WhatsApp on the same number: https://wa.me/919650647352
 4. For severe pain, recommend calling instead of messaging.
 
-There is no booking API and no online calendar. The website form only opens WhatsApp with the details filled in; the person must send it. An appointment is confirmed only when the clinic says so.
+There is no booking API, online calendar or website form. People call, or visit the clinic during opening hours. An appointment is confirmed only when the clinic says so.
 
 ## Facts
 - Phone: +91 96506 47352 (tel:+919650647352)

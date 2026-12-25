@@ -94,24 +94,6 @@
     range.addEventListener("input", setPos); setPos();
   }
 
-  // Lead form -> WhatsApp
-  var form = d.getElementById("lead"), note = d.getElementById("formnote"), noteText = note && note.textContent;
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var nameEl = form.elements.name, phoneEl = form.elements.phone;
-    var n = nameEl.value.trim(), p = phoneEl.value.replace(/\D/g, "").replace(/^(?:0|91)(?=\d{10}$)/, "");
-    var okPhone = /^[6-9]\d{9}$/.test(p);
-    nameEl.setAttribute("aria-invalid", !n); phoneEl.setAttribute("aria-invalid", !okPhone);
-    note.classList.toggle("err", !n || !okPhone);
-    if (!n || !okPhone) {
-      note.textContent = !n ? "Please enter your name." : "Please enter a 10-digit mobile number.";
-      (n ? phoneEl : nameEl).focus();
-      return;
-    }
-    note.textContent = noteText;
-    track("lead_submit");
-    window.open(wa("Hi, I'm " + n + " (" + p + "). I need: " + form.issue.value + ". Please share an appointment slot."), "_blank", "noopener");
-  });
   var yr = d.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
 
   // Desktop mega-menu: open on hover with a short close delay

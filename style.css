@@ -179,20 +179,17 @@ details[open]{padding-bottom:12px}
 .doc-card p{margin:0 0 .5em;font-size:.94rem}
 .side-card{padding:22px;border-radius:var(--r);background:var(--panel)}
 
-/* booking panel and form */
+/* booking panel */
 .book-band{margin-block:var(--sec) 14px;background:linear-gradient(150deg,var(--wine),var(--deep));color:#f7dfdc}
 .section+.book-band,.band+.book-band{margin-top:0}
 .band+.book-band{margin-top:14px}
 .book-band h2{color:#fff}
 .book-band .eyebrow{color:#ffc4b8}
-.form{padding:22px;border-radius:var(--r);background:#fff;color:var(--text);box-shadow:var(--shadow)}
-.form h3{font-size:1.35rem}
-.form label{display:block;margin:14px 0 6px;font-weight:600;font-size:.92rem;color:var(--ink)}
-.form input,.form select{width:100%;height:52px;padding:0 14px;border:1px solid #dcb9ae;border-radius:15px;background:#fff;color:var(--ink);font:400 16px var(--body)}
-.form input[aria-invalid=true]{border-color:var(--red-d);box-shadow:0 0 0 1px var(--red-d)}
-.form .btn{width:100%;margin-top:20px}
-.form .note{margin:12px 0 0}
-.form .note.err{color:var(--red-d);font-weight:600}
+.visit-card{padding:22px;border-radius:var(--r);background:#fff;color:var(--text);box-shadow:var(--shadow)}
+.visit-card h3{font-size:1.35rem}
+.visit-card b{color:var(--ink)}
+.visit-card .btn{width:100%;margin-top:8px}
+.book-band .visit-card .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
 
 /* footer */
 .foot{margin-top:14px;padding-top:36px;font-size:.93rem}
@@ -276,7 +273,7 @@ details[open]{padding-bottom:12px}
   .mega-list a:hover,.mega-all:hover{background:var(--panel)}
   .nav .mega-all{margin-top:6px;font-weight:700;color:var(--red-d)}
   .two{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-  .book-band .two,.two:has(form){align-items:start}
+  .book-band .two{align-items:start}
   .band{width:calc(100% - 48px);max-width:1280px;margin-inline:auto;border-radius:44px}
   .hero{max-width:1328px;margin-inline:auto;padding:4px 24px 0}
   .hero-panel{min-height:min(620px,calc(100svh - 190px));align-items:center;border-radius:44px}
@@ -298,7 +295,7 @@ details[open]{padding-bottom:12px}
   .review{padding:32px}.review-text{font-size:1.2rem}
   .mini-cards{grid-template-columns:1fr 1fr;gap:20px}
   .doc-card{padding:24px;gap:26px}.doc-card img{width:150px;height:180px}
-  .form{padding:32px}
+  .visit-card{padding:32px}
   .foot{padding-top:60px}
   .foot-grid{grid-template-columns:1.6fr 1fr 1fr;gap:40px}
   .foot-brand{grid-column:auto}
