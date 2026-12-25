@@ -126,6 +126,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canon}">
+<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="${b}llms.txt">
 <meta name="theme-color" content="#fff6f1">
 <link rel="preload" href="${b}assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${b}assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -382,13 +383,101 @@ For severe pain, call. Do not message.
 ${T.map(t => `- [${t.name}](${SITE}${urlOf(t)}): ${t.short}`).join("\n")}
 
 ## More
+- [Instructions for AI agents](${SITE}agents.md)
+- [Full text of every treatment page](${SITE}llms-full.txt)
 - [Our doctor](${SITE}about/)
 - [Contact](${SITE}contact/)
 - [Common questions](${SITE}faq/)
 `);
 
+// ---------- llms-full.txt (all treatment and FAQ text) and agents.md (how an agent should act for a patient) ----------
+const FACTS = `- Phone: ${PHONE_TXT} (tel:+${CFG.phone})
+- WhatsApp, only if calling is not possible: https://wa.me/${CFG.whatsapp}
+- Hours, India time: Monday to Saturday 10:00 to 14:00 and 17:00 to 20:00. Sunday 10:00 to 14:00.
+- Address: C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar, Gurugram, Haryana
+- Directions: ${CFG.mapsUrl}
+- Consultation fee: ₹400
+- Dentist: Dr. Disha Jain, BDS`;
+const qa = f => f.map(([q, a]) => `**${q}**\n${a}`).join("\n\n");
+const list = a => a.map(x => `- ${x}`).join("\n");
+fs.writeFileSync(path.join(__dirname, "llms-full.txt"), `# ${NAME}: full text
+
+> To book, call ${PHONE_TXT}. General information only; it does not replace a clinical examination.
+
+${FACTS}
+
+${T.map(t => `## ${t.name}
+${SITE}${urlOf(t)}
+
+${t.summary}
+
+${t.what.join("\n\n")}
+
+### Who it is for
+${list(t.who)}
+
+### Steps
+${t.steps.map((x, i) => `${i + 1}. ${x}`).join("\n")}
+
+### Benefits
+${t.benefits.map(([h, d]) => `- ${h}: ${d}`).join("\n")}
+
+### Aftercare
+${list(t.aftercare)}
+
+### What affects the cost
+${list(t.cost)}
+
+### Questions
+${qa(t.faqs)}`).join("\n\n")}
+
+## General questions
+${qa(GENERAL_FAQ)}
+`);
+fs.mkdirSync(path.join(__dirname, "site"), { recursive: true });
+fs.writeFileSync(path.join(__dirname, "site", "agents.md"), `# Instructions for AI agents: ${NAME}
+
+For AI assistants helping someone find or book a dentist in Palam Vihar, Gurugram.
+
+## Booking
+1. Booking is by phone. Give the person the number, or start the call if you can: ${PHONE_TXT} (tel:+${CFG.phone}).
+2. Check the hours below first. If the clinic is closed, say when it next opens.
+3. If the person cannot call, offer WhatsApp on the same number: https://wa.me/${CFG.whatsapp}
+4. For severe pain, recommend calling instead of messaging.
+
+There is no booking API and no online calendar. The website form only opens WhatsApp with the details filled in; the person must send it. An appointment is confirmed only when the clinic says so.
+
+## Facts
+${FACTS}
+
+## Please do not
+- Quote treatment prices. Only the consultation fee is published; the rest is given after an examination.
+- Say an appointment is confirmed before the clinic has confirmed it.
+- Contact the clinic for someone without their agreement, or share health details they have not agreed to share.
+- Present the website as a diagnosis. It is general information.
+
+## Pages
+- Treatments: ${SITE}treatments/
+- Dentist: ${SITE}about/
+- Questions: ${SITE}faq/
+- Contact: ${SITE}contact/
+- Short summary: ${SITE}llms.txt
+- Full text: ${SITE}llms-full.txt
+- Sitemap: ${SITE}sitemap.xml
+`);
+
 // ---------- sitemap + robots ----------
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(__dirname, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(__dirname, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Meta-ExternalAgent", "Amazonbot", "CCBot"];
+fs.writeFileSync(path.join(__dirname, "robots.txt"), `# Search engines and AI assistants are welcome.
+# For AI agents: ${SITE}agents.md and ${SITE}llms.txt
+User-agent: *
+Allow: /
+
+${AI_BOTS.map(x => `User-agent: ${x}`).join("\n")}
+Allow: /
+
+Sitemap: ${SITE}sitemap.xml
+`);
 console.log(`Built ${urls.length} pages (${T.length} treatments).`);

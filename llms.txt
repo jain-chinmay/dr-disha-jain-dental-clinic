@@ -35,6 +35,8 @@ For severe pain, call. Do not message.
 - [Clear aligners](https://dr-disha-jain-dental.vercel.app/clear-aligners-in-palam-vihar/): Nearly invisible, removable trays that gradually straighten teeth.
 
 ## More
+- [Instructions for AI agents](https://dr-disha-jain-dental.vercel.app/agents.md)
+- [Full text of every treatment page](https://dr-disha-jain-dental.vercel.app/llms-full.txt)
 - [Our doctor](https://dr-disha-jain-dental.vercel.app/about/)
 - [Contact](https://dr-disha-jain-dental.vercel.app/contact/)
 - [Common questions](https://dr-disha-jain-dental.vercel.app/faq/)

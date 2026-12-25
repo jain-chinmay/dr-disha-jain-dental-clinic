@@ -1,2 +1,2 @@
 # GitHub Pages: do not serve working notes and build files on the public site
-exclude: [docs, tools, data, README.md, build.js, build-extra.js, check-links.js, vercel.json]
+exclude: [docs, site, tools, data, README.md, build.js, build-extra.js, check-links.js, vercel.json]
