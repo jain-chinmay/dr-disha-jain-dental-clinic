@@ -4,7 +4,7 @@ Static, animated single-page site for Google Ads. No build step. Edit `config.js
 
 ## Before launch
 1. Confirm phone/WhatsApp number in `config.js` (Practo lists two different numbers).
-2. Confirm address and hours with the clinic.
+2. Confirm hours with the clinic (address C-73 confirmed by the owner).
 3. Replace placeholder testimonials with real, approved ones; add real clinic photos.
 4. Add Google Ads tag (`gtag.js`) in `<head>`; `call_click` and `lead_submit` events are already fired when `gtag` exists.
 5. Add a privacy/disclaimer page (Google Ads health policy).
@@ -21,6 +21,6 @@ See `docs/` for business research, competitor analysis and the layout sketch.
 
 ## Launch checklist
 1. Real photos in `assets/` (doctor, clinic x3, logo) and real reviews.
-2. Confirm phone, address and hours; confirm "13+ years", "Open Sundays", "₹400".
+2. Confirm hours, "13+ years" and "Open Sundays". Confirmed by the owner 2026-12-25: address C-73, consultation ₹400.
 3. Decide on before/after (see above).
 4. Add `gaId`; check Dental Council / Google Ads healthcare policies.

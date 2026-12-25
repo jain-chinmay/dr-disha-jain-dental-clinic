@@ -3,7 +3,7 @@
 Sources: Practo listings (via search snippets; practo.com was not fetchable from this sandbox), clinic directories. Verify before use in ads.
 
 - Doctor: Dr. Disha Jain, BDS. 13-14 yrs experience. Former resident, Delhi government hospitals.
-- Address (Practo): C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, near Kotak Mahindra ATM, Palam Vihar, Gurugram. Another directory says "A18, 1st floor, Palam Vyapar Kendra, Pocket E, Sector 2". CONFLICT: confirm.
+- Address (Practo): C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, near Kotak Mahindra ATM, Palam Vihar, Gurugram. Another directory says "A18, 1st floor, Palam Vyapar Kendra, Pocket E, Sector 2". Resolved 2026-12-25: owner confirmed C-73.
 - Hours (Practo): Mon-Sat 10-2 and 5-8; Sun 10-2.
 - Fee: Rs 400 consultation.
 - Services listed: RCT, crowns/bridges, veneers, whitening, fillings, extractions, dentures, screening/prophylaxis.
