@@ -30,6 +30,6 @@ Source folder (do not modify): `E:\Misc\Personal\Moti Clinic`  (logos, clinic ph
 ## Audit (2026-12-25)
 - Fixed: blank sections on fast scroll, page breaking when `config.js` fails or on odd `?t=` values, form phone validation, iPhone field zoom, clipped WhatsApp label, unreadable "Get directions" button, tap sizes, security policy tag, public docs (`_config.yml` stops Pages serving `docs/`, `data/`, `tools/` and build files).
 - New Google/third-party script hosts must be added to `SECURITY` in `build.js` and the same tag in `index.html`.
-- Hosting: live at https://dr-disha-jain-dental.vercel.app (project dr-disha-jain-dental). GitHub Pages only redirects there (top of `config.js`). GitHub auto-deploy is NOT connected yet: until it is, run `vercel deploy --prod` after pushing.
+- Hosting: live at https://dr-disha-jain-dental.vercel.app (project dr-disha-jain-dental). GitHub Pages only redirects there (top of `config.js`). GitHub is connected: every push to `main` deploys to production, other branches get a preview.
 - Redesign (look A: cream, wine panels, illustrations from `tools/make-teeth.js`): live since 2026-12-25.
 - Open: nothing on child photos: parents have agreed (confirmed 2026-12-25).
