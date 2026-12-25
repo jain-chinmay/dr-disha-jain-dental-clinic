@@ -1,3 +1,7 @@
+// The site moved to Vercel: send visitors on the old GitHub Pages address to the same page there (keeps ?t= ad links).
+if (location.hostname === "jain-chinmay.github.io") {
+  location.replace("https://dr-disha-jain-dental.vercel.app" + location.pathname.replace(/^\/dr-disha-jain-dental-clinic/, "") + location.search + location.hash);
+}
 // Single place for clinic details, treatments and prices. Confirm contact details with Dr. Jain before launch.
 window.CLINIC = {
   name: "Dr. Disha Jain Dental Clinic",

@@ -2,7 +2,7 @@
 // Vercel supplies the domain (it follows a custom domain automatically); set SITE_URL to override it.
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."), out = path.join(root, "dist");
-const OLD = "https://jain-chinmay.github.io/dr-disha-jain-dental-clinic/";
+const OLD = "https://dr-disha-jain-dental.vercel.app/";
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const SITE = host ? "https://" + host.replace(/^https?:\/\//, "").replace(/\/+$/, "") + "/" : OLD;
 const SKIP = new Set(["dist", "docs", "tools", "data", "node_modules"]);

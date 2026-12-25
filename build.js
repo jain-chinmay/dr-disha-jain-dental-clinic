@@ -5,14 +5,14 @@ const fs = require("fs"), path = require("path");
 const T = require("./data/treatments.js").concat(require("./data/treatments-extra.js"));
 const POSTS = require("./data/posts.js");
 const REVIEWS = require("./data/reviews.js");
-const SITE = "https://jain-chinmay.github.io/dr-disha-jain-dental-clinic/";
+const SITE = "https://dr-disha-jain-dental.vercel.app/";
 const NAME = "Dr. Disha Jain Dental Clinic";
 // GitHub Pages cannot send security headers, so the policy ships in the page. Only Google's tag/Ads hosts are allowed besides this site.
 const SECURITY = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://*.google.co.in; frame-src https://*.googletagmanager.com https://td.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 `;
 // Real links in the HTML, so WhatsApp, map and review buttons work even if the scripts fail. Same source as the browser: config.js.
-const CFG = (() => { const w = {}; new Function("window", fs.readFileSync(path.join(__dirname, "config.js"), "utf8"))(w); return w.CLINIC; })();
+const CFG = (() => { const w = {}; new Function("window", "location", fs.readFileSync(path.join(__dirname, "config.js"), "utf8"))(w, {}); return w.CLINIC; })();
 const WA = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(`Hi, I'd like to book an appointment at ${CFG.name}.`);
 const realLinks = h => h.replace(/data-wa href="[^"]*"/g, `data-wa href="${esc(WA)}"`).replace(/data-map href="[^"]*"/g, `data-map href="${esc(CFG.mapsUrl)}"`).replace(/data-reviews href="[^"]*"/g, `data-reviews href="${esc(CFG.reviewsUrl)}"`).replace(/data-review-write href="[^"]*"( hidden)?/g, `data-review-write href="${esc(CFG.writeReviewUrl || "#")}"${CFG.writeReviewUrl ? "" : " hidden"}`);
 const PHONE_TXT = "+91 96506 47352";
@@ -137,7 +137,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261225b">
+<link rel="stylesheet" href="${b}style.css?v=20261225c">
 ${ld}
 </head>
 <body>
@@ -148,8 +148,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261225b"></script>
-<script src="${b}main.js?v=20261225b" defer></script>
+<script src="${b}config.js?v=20261225c"></script>
+<script src="${b}main.js?v=20261225c" defer></script>
 </body>
 </html>
 `;
@@ -331,7 +331,7 @@ ${bookBand()}`, [faqLD(GENERAL_FAQ)]);
 info("contact/index.html", "Contact and Book an Appointment", "Call, WhatsApp or visit Dr. Disha Jain Dental Clinic, C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar, Gurugram.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Contact", null]])}<p class="eyebrow">Contact</p><h1>Book an appointment</h1><p class="lead">Call, WhatsApp or send your details below. We reply during clinic hours.</p>${heroCTA}</div></section>
 <section class="wrap section two"><div class="reveal prose"><h2>Visit</h2><address>${NAME}<br>C-73, First Floor, Gate No. 2,<br>Palam Vyapar Kendra, Palam Vihar,<br>Gurugram, Haryana</address><p><b>Phone and WhatsApp:</b> <a data-call href="tel:+919650647352">${PHONE_TXT}</a></p><p><b>Mon to Sat</b> 10 am to 2 pm, 5 pm to 8 pm<br><b>Sunday</b> 10 am to 2 pm</p><div class="cta-row"><a class="btn" data-map href="#">Open in Google Maps</a></div></div><div class="reveal prose"><h2>In pain?</h2><p>Call us rather than messaging. We will try to fit you in the same day. Consultation is ₹400.</p></div></section>
-${bookBand()}`, [{"@context":"https://schema.org","@type":"Dentist","name":"Dr. Disha Jain Dental Clinic","url":"https://jain-chinmay.github.io/dr-disha-jain-dental-clinic/","image":"https://jain-chinmay.github.io/dr-disha-jain-dental-clinic/assets/src/clinic-chair.jpg","telephone":"+919650647352","hasMap":"https://share.google/d9TBeavADrDtv2nHe","areaServed":"Gurugram","address":{"@type":"PostalAddress","streetAddress":"C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar","addressLocality":"Gurugram","addressRegion":"Haryana","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"17:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"14:00"}],"founder":{"@type":"Person","name":"Dr. Disha Jain","jobTitle":"Dentist (BDS)"}}]);
+${bookBand()}`, [{"@context":"https://schema.org","@type":"Dentist","name":"Dr. Disha Jain Dental Clinic","url":"https://dr-disha-jain-dental.vercel.app/","image":"https://dr-disha-jain-dental.vercel.app/assets/src/clinic-chair.jpg","telephone":"+919650647352","hasMap":"https://share.google/d9TBeavADrDtv2nHe","areaServed":"Gurugram","address":{"@type":"PostalAddress","streetAddress":"C-73, First Floor, Gate No. 2, Palam Vyapar Kendra, Palam Vihar","addressLocality":"Gurugram","addressRegion":"Haryana","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"17:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"14:00"}],"founder":{"@type":"Person","name":"Dr. Disha Jain","jobTitle":"Dentist (BDS)"}}]);
 
 info("privacy/index.html", "Privacy", "How this website handles your information.", b => `
 <section class="page-hero"><div class="wrap">${crumbs(b, [["Privacy", null]])}<h1>Privacy</h1></div></section>
