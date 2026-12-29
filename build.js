@@ -150,6 +150,7 @@ ${footer(b)}
 ${sticky}
 <script src="${b}config.js?v=20261225h"></script>
 <script src="${b}main.js?v=20261225h" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 `;
@@ -341,6 +342,7 @@ info("privacy/index.html", "Privacy", "How this website handles your information
 <section class="wrap section"><div class="prose narrow">
 <p>This website has no forms and does not ask for or store your personal details. If you call or message us, you share your details with the clinic directly.</p>
 <p>If analytics or Google Ads measurement are enabled on this site, Google records usage such as pages viewed and taps on the Call, WhatsApp and appointment buttons, to help us improve the site and measure our advertising. Your name and phone number are not sent to Google by the website. No personal health information is collected through the website.</p>
+<p>We also count visits with Vercel Web Analytics, our hosting company's tool. It sets no cookies and does not identify you.</p>
 <p>Messages you send us on WhatsApp or phone are used only to arrange and carry out your care. Questions about your information? Call us on ${PHONE_TXT}.</p>
 <p class="note">General dental information on this site is not a substitute for a clinical examination.</p></div></section>`);
 
