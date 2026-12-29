@@ -11,7 +11,7 @@ window.CLINIC = {
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Dr.+Disha+Jain+Dental+Clinic%2C+C-73+Palam+Vyapar+Kendra%2C+Palam+Vihar%2C+Gurugram",
   // Google review links (Business Profile > Share review form for writeReviewUrl; the listing's reviews link for reviewsUrl). Never use the map link here.
   reviewsUrl: "https://share.google/d9TBeavADrDtv2nHe",
-  writeReviewUrl: "",         // leave empty to hide the "Write a review" buttons until the link is added
+  writeReviewUrl: "https://g.page/r/CfTihQmatQ_IEAI/review",  // from Business Profile > Get more reviews; empty hides the "Write a review" buttons
   showBeforeAfter: true,      // set false (or replace assets/before.svg + after.svg with real, consented cases) before ads go live
   gaId: "",                   // Google Analytics 4 ID, e.g. "G-XXXXXXXXXX" (optional)
   adsId: "AW-833913493",                  // Google Ads ID, e.g. "AW-1234567890"; leave empty until the Ads account is ready

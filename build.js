@@ -137,7 +137,7 @@ ${SECURITY}${file === "404.html" ? `<base href="${SITE}">\n<meta name="robots" c
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImage}">
-<link rel="stylesheet" href="${b}style.css?v=20261225h">
+<link rel="stylesheet" href="${b}style.css?v=20261229r">
 ${ld}
 </head>
 <body>
@@ -148,8 +148,8 @@ ${body(b)}
 </main>
 ${footer(b)}
 ${sticky}
-<script src="${b}config.js?v=20261225h"></script>
-<script src="${b}main.js?v=20261225h" defer></script>
+<script src="${b}config.js?v=20261229r"></script>
+<script src="${b}main.js?v=20261229r" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
